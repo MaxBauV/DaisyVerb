@@ -1,10 +1,10 @@
-#include "VersioReverb.h"
+#include "DattorroReverb.h"
 #include "AllpassFilter.h"
 #include "hid/switch3.h"
 
 constexpr size_t MAX_ALLPASS_DELAY = 4500U;
 
-VersioReverb::VersioReverb(
+DattorroReverb::DattorroReverb(
 	AllpassFilter<4500U> (&series_l)[4],
 	AllpassFilter<4500U> (&series_r)[4],
 	daisysp::DelayLine<float, DELAYLINE1> &del_0_l,
@@ -29,7 +29,7 @@ VersioReverb::VersioReverb(
 {
 }
 
-void VersioReverb::Init(float sample_rate)
+void DattorroReverb::Init(float sample_rate)
 {
 	/** Init Series Allpass Filters */
 	unsigned int series_lengths[4] = {223U, 557U, 443U, 337U};
@@ -92,12 +92,12 @@ void VersioReverb::Init(float sample_rate)
 	lpf_r_.SetRes(0.0f);
 }
 
-void VersioReverb::UpdateParameters(RtParams params)
+void DattorroReverb::UpdateParameters(RtParams params)
 {
 	currParams_ = params;
 }
 
-void VersioReverb::Process(float in_l, float in_r, float &out_wet_l, float &out_wet_r)
+void DattorroReverb::Process(float in_l, float in_r, float &out_wet_l, float &out_wet_r)
 {
 	float osc_freq = (9.0f * currParams_.oscSpeed) + 1.0f;
 	float osc_amp  = (96.0f * currParams_.oscAmp) + 4.0f;
@@ -231,8 +231,8 @@ void VersioReverb::Process(float in_l, float in_r, float &out_wet_l, float &out_
 			out_wet_r = hpf_r_.High();
 			break;
 		case daisy::Switch3::POS_RIGHT:
-			hpf_l_.SetFreq(HighPassFreq::LOWS);
-			hpf_r_.SetFreq(HighPassFreq::LOWS);
+			hpf_l_.SetFreq(HighPassFreq::MIDS);
+			hpf_r_.SetFreq(HighPassFreq::MIDS);
 			hpf_l_.Process(out_wet_l);
 			hpf_r_.Process(out_wet_r);
 			out_wet_l = hpf_l_.High();

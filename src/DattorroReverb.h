@@ -18,7 +18,7 @@ enum HighPassFreq
 };
 
 /**
- * @brief Configuration parameters for the VersioReverb DSP engine.
+ * @brief Configuration parameters for the DattorroReverb DSP engine.
  * This structure holds all real-time controllable parameters for the reverberation algorithm.
  */
 struct RtParams
@@ -34,11 +34,11 @@ struct RtParams
 	int psRange;
 };
 
-class VersioReverb 
+class DattorroReverb 
 {
 public:
 
-	VersioReverb(
+	DattorroReverb(
 		AllpassFilter<4500U> (&series_l)[4],
 		AllpassFilter<4500U> (&series_r)[4],
 		daisysp::DelayLine<float, DELAYLINE1> &del_0_l,
