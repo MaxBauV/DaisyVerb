@@ -231,8 +231,8 @@ void DattorroReverb::Process(float in_l, float in_r, float &out_wet_l, float &ou
 			out_wet_r = hpf_r_.High();
 			break;
 		case daisy::Switch3::POS_RIGHT:
-			hpf_l_.SetFreq(HighPassFreq::LOWS);
-			hpf_r_.SetFreq(HighPassFreq::LOWS);
+			hpf_l_.SetFreq(HighPassFreq::MIDS);
+			hpf_r_.SetFreq(HighPassFreq::MIDS);
 			hpf_l_.Process(out_wet_l);
 			hpf_r_.Process(out_wet_r);
 			out_wet_l = hpf_l_.High();

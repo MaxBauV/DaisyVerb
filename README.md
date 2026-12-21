@@ -20,7 +20,7 @@ which implements ***a plate reverberator “in the style of Griesinger” as pro
 | INDEX    | Modulation depth                                 |
 | TONE     | Low-pass filter on the wet signal                |
 | REGEN    | Pitch-shifter transposition                      |
-| Switch 1 | High-pass filter on the wet signal (off / on)    |
+| Switch 1 | High-pass filter on the wet signal (off / 400 Hz / 1 kHz) |
 | Switch 2 | Pitch-shifter range (±24 st / off / ±12 st)      |
 
 ## Project layout
